@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b115f"/>
+      <stop offset="1" stop-color="#1e0733"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7dca0"/>
+      <stop offset="1" stop-color="#c8963f"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <!-- Soundwave bars: Egyptian flag columns — red left, white middle, black right -->
+  <g>
+    <!-- red bars (left) -->
+    <rect x="66" y="86" width="18" height="64" rx="9" fill="#ce1126"/>
+    <rect x="92" y="66" width="18" height="104" rx="9" fill="#ce1126"/>
+    <rect x="118" y="96" width="18" height="44" rx="9" fill="#ce1126"/>
+    <rect x="144" y="76" width="18" height="84" rx="9" fill="#ce1126"/>
+    <!-- white bars (middle) -->
+    <rect x="170" y="92" width="18" height="52" rx="9" fill="#ffffff"/>
+    <rect x="196" y="62" width="18" height="112" rx="9" fill="#ffffff"/>
+    <rect x="222" y="88" width="18" height="60" rx="9" fill="#ffffff"/>
+    <rect x="248" y="70" width="18" height="96" rx="9" fill="#ffffff"/>
+    <rect x="274" y="98" width="18" height="40" rx="9" fill="#ffffff"/>
+    <!-- black bars (right) -->
+    <rect x="300" y="78" width="18" height="80" rx="9" fill="#0a0a0a" stroke="#3a3a3a" stroke-width="1"/>
+    <rect x="326" y="96" width="18" height="44" rx="9" fill="#0a0a0a" stroke="#3a3a3a" stroke-width="1"/>
+    <rect x="352" y="64" width="18" height="108" rx="9" fill="#0a0a0a" stroke="#3a3a3a" stroke-width="1"/>
+    <rect x="378" y="88" width="18" height="60" rx="9" fill="#0a0a0a" stroke="#3a3a3a" stroke-width="1"/>
+    <rect x="404" y="104" width="18" height="36" rx="9" fill="#0a0a0a" stroke="#3a3a3a" stroke-width="1"/>
+    <rect x="430" y="80" width="18" height="76" rx="9" fill="#0a0a0a" stroke="#3a3a3a" stroke-width="1"/>
+  </g>
+
+  <!-- Lettermark: S merged with Sad (ص) -->
+  <text x="256" y="360" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="210" font-weight="bold" fill="url(#gold)">ص</text>
+  <text x="176" y="330" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="120" font-weight="bold" fill="url(#gold)">S</text>
+
+  <!-- Wordmark -->
+  <text x="256" y="452" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="bold" letter-spacing="14" fill="url(#gold)">SADA</text>
+</svg>
