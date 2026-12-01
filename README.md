@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="شعار صدى SADA" width="180">
+<img src="assets/logo.webp" alt="شعار صدى SADA" width="180">
 
 # صدى | SADA
 
