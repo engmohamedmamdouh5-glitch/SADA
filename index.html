@@ -1352,6 +1352,31 @@
       return GradioClientCtor;
     });
   }
+  var SADA_BACKEND = "https://sada-backend.engmohamedmamdouh5.workers.dev";
+  function callViaBackend(job, txt){
+    if (!SADA_BACKEND) return Promise.reject(new Error("no backend"));
+    var spd = Number(speed.value) || 1;
+    if (job.endpoint === "/synthesize" && studioRef.file){
+      var fd = new FormData();
+      fd.append("text", txt);
+      fd.append("ref_text", document.getElementById("studioRefText").value.trim());
+      fd.append("speed", String(spd));
+      fd.append("ref_audio", studioRef.file, studioRef.name || "ref.wav");
+      return fetch(SADA_BACKEND + "/clone", {method:"POST", body:fd}).then(blobUrl);
+    }
+    var path, payload;
+    if (job.spaceId.indexOf("VoiceTut") >= 0){ path = "/egyptian"; payload = {text:txt, speaker:job.named.speaker, speed:spd}; }
+    else if (job.spaceId.indexOf("Kokoro") >= 0){ path = "/english"; payload = {text:txt, voice:job.named.voice, speed:spd}; }
+    else { path = "/saudi"; payload = {text:txt, speed:spd}; }
+    return fetch(SADA_BACKEND + path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)}).then(blobUrl);
+    function blobUrl(r){
+      if (!r.ok) throw new Error("backend " + r.status);
+      return r.blob().then(function(b){
+        if (!b || b.size < 1000) throw new Error("empty audio");
+        return URL.createObjectURL(b);
+      });
+    }
+  }
   function callViaClient(job){
     if (!clientCache[job.spaceId]){
       clientCache[job.spaceId] = loadGradioClient().then(function(Client){
@@ -1501,8 +1526,8 @@
     if (genAudio && !genAudio.paused) genAudio.pause();
     setGenUI(true, Date.now());
     var job = buildJob(engineFor(picked), txt);
-    withTimeout(callViaClient(job), 300000).catch(function(){
-      return callViaQueue(job);
+    withTimeout(callViaBackend(job, txt), 300000).catch(function(){
+      return withTimeout(callViaClient(job), 300000).catch(function(){ return callViaQueue(job); });
     }).then(function(url){
       generating = false;
       setGenUI(false);
